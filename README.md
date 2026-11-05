@@ -48,11 +48,11 @@ A calculation is set up by building a mesh, computing a dispersion on it, and
 solving:
 
 ```python
-import tpysc
+import tpysc as tp
 
-mesh = tpysc.Mesh2D(T=0.1, nk1=64, wmax=8, IR_tol=1e-12)
-dispersion = tpysc.dispersions.calcDispersion2DSquare(mesh, t=1, tp=1, tpp=0)
-solver = tpysc.Tpsc(mesh, dispersion)
+mesh = tp.Mesh2D(T=0.1, nk1=64, wmax=8, IR_tol=1e-12)
+dispersion = tp.dispersions.calcDispersion2DSquare(mesh, t=1, tp=1, tpp=0)
+solver = tp.Tpsc(mesh, dispersion)
 results = solver.solve(n=1, U=2.0)
 ```
 

@@ -1,9 +1,9 @@
 import logging
 
-import tpysc
+import tpysc as tp
 
 # Enable console logging to see the progress of the calculation.
-tpysc.enable_console_logging(level=logging.INFO)
+tp.enable_console_logging(level=logging.INFO)
 
 # Pack the TPSC input parameters into dictionaries
 parameters = {
@@ -24,10 +24,10 @@ parameters = {
     },
 }
 
-mesh = tpysc.Mesh2D(**parameters["mesh"])
-dispersion = tpysc.dispersions.calcDispersion2DSquare(mesh, **parameters["dispersion"])
+mesh = tp.Mesh2D(**parameters["mesh"])
+dispersion = tp.dispersions.calcDispersion2DSquare(mesh, **parameters["dispersion"])
 
-tpsc = tpysc.Tpsc(mesh, dispersion)
+tpsc = tp.Tpsc(mesh, dispersion)
 tpsc.solve(**parameters["tpsc"])
 
 print(tpsc)
