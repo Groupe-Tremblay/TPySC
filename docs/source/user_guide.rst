@@ -8,7 +8,7 @@ General overview ?
 TPSC
 ----
 
-TPSC calculation are handled by the TPSC class.
+TPSC calculations are handled by the ``Tpsc`` class.
 
 .. autoclass:: tpysc.Tpsc
     :members:

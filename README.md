@@ -61,7 +61,7 @@ instance to plot observables.
 
 ## Tests
 
-The ``tests`` folder provides automated tests that can be run to ensure TPSC is behaving correctly on your system.
+The ``tests`` folder provides automated tests that can be run to ensure TPySC is behaving correctly on your system.
 To run the tests:
 
 ```bash

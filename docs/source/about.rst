@@ -1,21 +1,22 @@
-About TPSC
-##########
+About TPySC
+###########
 
 
 Authors & contributors
 ======================
 
-The TPSC library's contributors are:
+The TPySC library's contributors are:
 
  Jérôme Leblanc, Chloé-Aminata Gauvin-Ndiaye, Nicolas Martin, Camille Lahaie,
- André-Marie Tremblay, Moise Rousseau (Université de Sherbrooke)
+ Yury M. Vilk,
+ André-Marie Tremblay (Université de Sherbrooke)
 
 It was supported by NSERC under Grant Number RGPIN-2019-05312 (A.-M.S.T.), by scholarships from NSERC and by the Canada First Research  Excellence Fund.
 
 Citation
 ========
 
-TPSC is a part of our scientific work and we kindly request that
+TPySC is a part of our scientific work and we kindly request that
 projects using it include a citation to the TPSC method [#TPSC]_. In
 order to help you, we provide a BibTeX entry (:download:`bibtex file <tpsc.bib>`).
 
@@ -28,14 +29,14 @@ xprec software
 .. [#sparse-ir1] `H. Shinaoka, J. Otsuki, M. Ohzeki, and K. Yoshimi, Phys. Rev. B 96, 035147 (2017) <https://doi.org/10.1103/PhysRevB.96.035147>`_
 .. [#sparse-ir2] `J. Li, M. Wallerberger, N. Chikano, C.-N. Yeh, E. Gull, and H. Shinaoka, Phys. Rev. B 101, 035144 (2020) <https://doi.org/10.1103/PhysRevB.101.035144>`_ and `M. Wallerberger et al., SoftwareX 21, 101266 (2023) <https://doi.org/10.1016/j.softx.2023.101266>`_
 
-If you find TPSC useful, giving proper reference and citation is indeed a
+If you find TPySC useful, giving proper reference and citation is indeed a
 simple way to help convincing funding sources that such projects are useful for
 our community and should be supported.
 
 License
 =======
 
-TPSC is published under the `MIT License
+TPySC is published under the `MIT License
 <https://opensource.org/license/mit>`_. See the ``LICENSE`` file distributed
 with the source for the full text.
 
@@ -47,10 +48,3 @@ WARRANTY of any kind, as stated in the license.  In particular, its authors and
 contributors will take no responsability for any possible bugs or any improper
 use of these programs, including those resulting in incorrect scientific
 publications.
-
-
-Logo files
-==========
-
-.. todo::
-   Add the official TPSC logo here once one is available.

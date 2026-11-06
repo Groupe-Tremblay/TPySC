@@ -6,12 +6,12 @@ Getting started
 Installation
 ------------
 
-TPSC will be soon available on PyPi. For the time being, it can be installed by cloning this repository and running ``pip`` locally:
+TPySC will be soon available on PyPi. For the time being, it can be installed by cloning this repository and running ``pip`` locally:
 
 .. code-block:: bash
 
     git clone https://github.com/Groupe-Tremblay/TPySC.git
-    cd TPSC
+    cd TPySC
     pip install .
 
 
