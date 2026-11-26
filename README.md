@@ -82,4 +82,4 @@ If not, please create an issue with the output of the above code and a descripti
 
 This software is released under the MIT License. See [LICENSE](LICENSE) for details.
 
-If you use this software in your research, please see the [citation page](https://groupe-tremblay.github.io/TPySC/about.html#citation) of the documentation for the references to cite.
+If you use this software in your research, please see the [citation page](https://groupe-tremblay.github.io/TPySC/about/citation.html) of the documentation for the references to cite.

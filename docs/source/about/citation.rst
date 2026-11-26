@@ -1,24 +1,9 @@
-About TPySC
-###########
-
-
-Authors & contributors
-======================
-
-The TPySC library's contributors are:
-
- Jérôme Leblanc, Chloé-Aminata Gauvin-Ndiaye, Nicolas Martin, Camille Lahaie,
- Yury M. Vilk,
- André-Marie Tremblay (Université de Sherbrooke)
-
-It was supported by NSERC under Grant Number RGPIN-2019-05312 (A.-M.S.T.), by scholarships from NSERC and by the Canada First Research  Excellence Fund.
-
 Citation
 ========
 
 TPySC is a part of our scientific work and we kindly request that
 projects using it include a citation to the TPSC method [#TPSC]_. In
-order to help you, we provide a BibTeX entry (:download:`bibtex file <tpsc.bib>`).
+order to help you, we provide a BibTeX entry (:download:`bibtex file <../tpsc.bib>`).
 
 This library is based on the `sparse-IR
 <https://spm-lab.github.io/sparse-ir-tutorial/index.html>`_ [#sparse-ir1]_ [#sparse-ir2]_, numpy, scipy and
@@ -32,19 +17,3 @@ xprec software
 If you find TPySC useful, giving proper reference and citation is indeed a
 simple way to help convincing funding sources that such projects are useful for
 our community and should be supported.
-
-License
-=======
-
-TPySC is published under the `MIT License
-<https://opensource.org/license/mit>`_. See the ``LICENSE`` file distributed
-with the source for the full text.
-
-Disclaimer
-==========
-
-As stated by the License, the program is provided as is, i.e. WITHOUT ANY
-WARRANTY of any kind, as stated in the license.  In particular, its authors and
-contributors will take no responsability for any possible bugs or any improper
-use of these programs, including those resulting in incorrect scientific
-publications.

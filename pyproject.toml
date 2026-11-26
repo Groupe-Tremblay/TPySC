@@ -32,5 +32,5 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-docs = ["sphinx", "sphinx-rtd-theme"]
+docs = ["sphinx", "sphinx-book-theme"]
 tests = ["pytest"]

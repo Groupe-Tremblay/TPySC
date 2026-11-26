@@ -30,4 +30,4 @@ solving:
     solver = tpysc.Tpsc(mesh, dispersion)
     results = solver.solve(n=1, U=2.0)
 
-See the :doc:`user_guide` to learn more about the Python interface.
+See the user guide :doc:`modules <user_guide/modules>` to learn more about the Python interface.
