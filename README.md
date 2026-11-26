@@ -1,5 +1,9 @@
 <h1 align="center">TPySC</h1>
 <p align="center">
+<img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+<a href="https://groupe-tremblay.github.io/TPySC/"><img src="https://img.shields.io/badge/docs-online-purple?style=flat-square" alt="Documentation"></a>
+</p>
+<p align="center">
 A Python library that allows the computation of Hubbard model related functions and quantities (such as the self-energy and Green's function) using the Two-Particle-Self-Consistent (TPSC) approach first described in
 [<a href="https://arxiv.org/abs/cond-mat/9702188">Vilk and Tremblay, 1997</a>]. See additional references in the documentation.
 </p>
@@ -78,9 +82,4 @@ If not, please create an issue with the output of the above code and a descripti
 
 This software is released under the MIT License. See [LICENSE](LICENSE) for details.
 
-If you find the intermediate representation, sparse sampling, or this software useful in your research, please consider citing the following papers:
-
-Hiroshi Shinaoka et al., Phys. Rev. B 96, 035147 (2017)
-Jia Li et al., Phys. Rev. B 101, 035144 (2020)
-Markus Wallerberger et al., SoftwareX 21, 101266 (2023)
-If you are discussing sparse sampling in your research specifically, please also consider citing an independently discovered, closely related approach, the MINIMAX isometry method (Merzuk Kaltak and Georg Kresse, Phys. Rev. B 101, 205145, 2020).
+If you use this software in your research, please see the [citation page](https://groupe-tremblay.github.io/TPySC/about.html#citation) of the documentation for the references to cite.
