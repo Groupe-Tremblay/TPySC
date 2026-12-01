@@ -6,12 +6,12 @@ Getting started
 Installation
 ------------
 
-TPSC will be soon available on PyPi. For the time being, it can be installed by cloning this repository and running ``pip`` locally:
+TPySC will be soon available on PyPi. For the time being, it can be installed by cloning this repository and running ``pip`` locally:
 
 .. code-block:: bash
 
     git clone https://github.com/Groupe-Tremblay/TPySC.git
-    cd TPSC
+    cd TPySC
     pip install .
 
 
@@ -30,4 +30,4 @@ solving:
     solver = tpysc.Tpsc(mesh, dispersion)
     results = solver.solve(n=1, U=2.0)
 
-See the :doc:`user_guide` to learn more about the Python interface.
+See the user guide :doc:`examples <examples/index>` for further explanations and :doc:`modules <user_guide/modules>` to learn more about the Python interface.

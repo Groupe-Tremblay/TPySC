@@ -431,13 +431,13 @@ class Tpsc:
 
     def solve(self, n: float, U: float,) -> dict:
         """
-        Run the TPSC method
+        Run a TPSC calculation.
 
         :param n: Electron filling (density per site).
         :type n: float
         :param U: On-site Hubbard interaction strength.
         :type U: float
-        :return: A dictionary containing main TPSC output
+        :return: A dictionary containing main TPSC outputs.
         :rtype: dict
         """
         logger.info(

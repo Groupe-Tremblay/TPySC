@@ -19,7 +19,7 @@ jobs:
         python-version: '3.11'
     
     - name: Install prerequisites
-      run: pip install sphinx==8.0.2 sphinx-rtd-theme==3.0.2
+      run: pip install sphinx==8.0.2 sphinx-book-theme==1.1.4
     
     - name: Build documentation
       run: sphinx-build ./docs/source _build/

@@ -24,8 +24,7 @@ def calcDispersion2DSquare(mesh: Mesh2D, t=1., tp=0., tpp=0.) -> np.ndarray:
     :type tp: float
     :param tpp: Third-nearest-neighbor hopping amplitude. Defaults to 0.
     :type tpp: float
-    :return: The dispersion evaluated on the mesh's k-grid, with the same shape
-        as ``mesh.k1``.
+    :return: The dispersion evaluated on the mesh's k-grid.
     :rtype: numpy.ndarray
     """
     k1 = mesh.k1
