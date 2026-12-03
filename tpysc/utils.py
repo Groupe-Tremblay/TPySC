@@ -11,7 +11,8 @@ def pade(omega_n: np.ndarray,
     This function reconstructs a real-frequency function from Matsubara frequency data
     using the Padé approximant method. The algorithm builds a continued fraction representation
     of the function and evaluates it on a user-supplied real frequency grid, shifted by a small
-    broadening parameter.
+    broadening parameter. The continued-fraction coefficients are computed with a modified algorithm of
+    Vidberg and Serene [#vidberg]_.
 
     :param omega_n: Matsubara frequencies (imaginary axis frequencies in energy units).
     :type omega_n: np.ndarray
@@ -24,7 +25,7 @@ def pade(omega_n: np.ndarray,
     :type omega: np.ndarray
 
     :param eta: Broadening parameter (in energy units). Adds an imaginary part to the real
-                frequencies to regularize the continuation: :math:`z = \omega + i\eta`.
+                frequencies: :math:`z = \\omega + i\\eta`.
                 Typical values: 0.001-0.01. Default: 0.001.
     :type eta: float, optional
 
@@ -40,6 +41,8 @@ def pade(omega_n: np.ndarray,
         becomes exactly zero (for instance constant data, or duplicated entries in
         ``omega_n``), numpy does not raise: it emits a ``RuntimeWarning`` and the output
         contains ``nan``.
+
+    .. [#vidberg] `H. J. Vidberg and J. W. Serene, J. Low Temp. Phys. 29, 179-192 (1977) <https://doi.org/10.1007/BF00655090>`_
     """
 	N = len(omega_n)
 	if N < 2:
@@ -56,7 +59,7 @@ def pade(omega_n: np.ndarray,
 		a[k] = g[0]
 
 	# Evaluation points: the real axis shifted by the broadening.
-	z = omega + 1.j * eta
+	z = omega + complex(0, eta)
 
 	# we only keep the previous values of A, B and P.
 	A_prev = np.ones(len(omega), dtype=complex)
