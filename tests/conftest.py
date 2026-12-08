@@ -25,6 +25,16 @@ def ref_tpscplus_path() -> Path:
 
 
 @pytest.fixture(scope="session")
+def pade_data_dir() -> Path:
+    """
+    :return: Directory holding the Matsubara input data and the reference output used by the
+        Padé tests.
+    :rtype: Path
+    """
+    return REF_DIR / "data" / "pade"
+
+
+@pytest.fixture(scope="session")
 def mesh_nk1_8() -> Mesh2D:
     """
     Small session-scoped k-grid for fast unit tests.
