@@ -5,7 +5,7 @@ from . import dispersions
 from .mesh import Mesh2D
 from .tpsc import Tpsc
 from .tpscplus import TpscPlus
-from .utils import pade
+from .utils import extrapolate_fermionic_zero_freq, pade
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 

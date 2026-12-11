@@ -1,8 +1,8 @@
+import logging
+
+import h5py
 import numpy as np
 import sparse_ir
-from scipy.interpolate import BarycentricInterpolator
-import h5py
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -258,37 +258,6 @@ class Mesh2D:
 
         # We remove any length-one axis from the resulting array:
         return np.squeeze(calculated_obj_wn)
-
-
-    def extrapolate_fermionic_zero_freq(self, obj_wn: np.ndarray, n_freqs: int=4, eta: float=0.001) -> "float | np.ndarray":
-        """
-        Extrapolate a fermionic function to zero frequency, using barycentric
-        Lagrange interpolation over the first n_freqs Matsubara frequencies.
-
-        :param obj_wn: The fermionic function to extrapolate.
-        :type obj_wn: np.ndarray
-        :param n_freqs: Number of Matsubara frequencies to use for
-            interpolation. Defaults to 4.
-        :type n_freqs: int
-        :param eta: Small imaginary frequency offset for the extrapolation.
-            Defaults to 0.001.
-        :type eta: float
-        :return: The extrapolated function value at frequency i*eta.
-        :rtype: float or np.ndarray
-
-        .. note::
-
-            The offset eta avoids the numerical issues of evaluating exactly
-            at zero frequency.
-        """
-        # We evaluate the first few frequencies
-        indices = np.arange(n_freqs, dtype='int')
-        freq_interp = (2*indices+1)*np.pi*self.T
-        evaluated_data = self.get_specific_wn('F', obj_wn, indices)
-
-        # We use our routine to evaluate the zero-frequency correlation function
-        interpolation_object = BarycentricInterpolator(freq_interp, evaluated_data, axis=0)
-        return interpolation_object(eta)
 
 
     def trace(self, statistic: str, obj: np.ndarray, tau_value: float = 0) -> float:

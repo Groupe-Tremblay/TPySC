@@ -9,7 +9,8 @@ Modules
 * :doc:`gf`: Fermionic Green's function utilities: building Matsubara Green's
   functions, extracting the density, and transforming to real space.
 * :doc:`analytic_continuation`: Padé analytic continuation of Matsubara-frequency
-  data to the real-frequency axis.
+  data to the real-frequency axis, and extrapolation of fermionic Matsubara
+  functions to zero frequency.
 
 .. toctree::
    :hidden:

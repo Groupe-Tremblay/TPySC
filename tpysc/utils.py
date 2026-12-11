@@ -1,5 +1,11 @@
-import numpy as np
+import logging
 
+import numpy as np
+from scipy.interpolate import BarycentricInterpolator
+
+from .mesh import Mesh2D
+
+logger = logging.getLogger(__name__)
 
 def pade(omega_n: np.ndarray,
 			f_n: np.ndarray,
@@ -78,3 +84,42 @@ def pade(omega_n: np.ndarray,
 		B_prev = B_current
 
 	return P
+
+
+def extrapolate_fermionic_zero_freq(mesh: Mesh2D, obj_wn: np.ndarray, n_freqs: int=4, eta: float=0.001) -> "float | np.ndarray":
+	"""
+	Extrapolate a fermionic function to zero frequency, using barycentric
+	Lagrange interpolation over the first n_freqs Matsubara frequencies.
+
+	.. deprecated:: 0.2.0
+		The result can be numerically unstable because polynomial interpolation
+		through the first Matsubara frequencies cannot represent poles near zero.
+
+	:param mesh: The mesh defining the Matsubara frequency grid and temperature.
+	:type mesh: Mesh2D
+	:param obj_wn: The fermionic function to extrapolate.
+	:type obj_wn: np.ndarray
+	:param n_freqs: Number of Matsubara frequencies to use for
+		interpolation. Defaults to 4.
+	:type n_freqs: int
+	:param eta: Small imaginary frequency offset for the extrapolation.
+		Defaults to 0.001.
+	:type eta: float
+	:return: The extrapolated function value at frequency i*eta.
+	:rtype: float or np.ndarray
+
+	.. note::
+
+		The offset eta avoids the numerical issues of evaluating exactly
+		at zero frequency.
+	"""
+	logger.warning("extrapolate_fermionic_zero_freq is deprecated and can be numerically unstable.")
+
+	# We evaluate the first few frequencies
+	indices = np.arange(n_freqs, dtype='int')
+	freq_interp = (2 * indices + 1) * np.pi * mesh.T
+	evaluated_data = mesh.get_specific_wn('F', obj_wn, indices)
+
+	# We use our routine to evaluate the zero-frequency correlation function
+	interpolation_object = BarycentricInterpolator(freq_interp, evaluated_data, axis=0)
+	return interpolation_object(eta)
