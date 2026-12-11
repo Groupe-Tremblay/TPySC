@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from pathlib import Path
 
-from tpysc import pade
+from tpysc.utils.ac import pade
 
 
 @pytest.mark.parametrize("n_matsubara", [6, 10, 20, 40])

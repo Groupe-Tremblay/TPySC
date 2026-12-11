@@ -3,7 +3,7 @@ import logging
 import numpy as np
 from scipy.interpolate import BarycentricInterpolator
 
-from .mesh import Mesh2D
+from ..mesh import Mesh2D
 
 logger = logging.getLogger(__name__)
 
