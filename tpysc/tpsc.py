@@ -3,8 +3,9 @@ import logging
 
 import numpy as np
 from scipy.optimize import brentq
+from scipy.special import expit
 
-from .gf import calcGiwnk, calcNfromG, transform_g_to_direct_space
+from .gf import calcGiwnk, calcNfromG
 from .mesh import Mesh2D
 
 logger = logging.getLogger(__name__)
@@ -87,6 +88,7 @@ class Tpsc:
     def __init__(self,
                  mesh: Mesh2D,
                  dispersion: np.ndarray,
+                 use_inversion_symmetry: bool = True,
                  ) -> None:
         """
         Initialize a TPSC calculation.
@@ -95,10 +97,17 @@ class Tpsc:
         :type mesh: Mesh2D
         :param dispersion: Array containing the dispersion values defined on the mesh.
         :type dispersion: numpy.ndarray
+        :param use_inversion_symmetry: Use if
+            :math:`\\varepsilon(\\mathbf{k}) = \\varepsilon(-\\mathbf{k})`.
+            Skips one Fourier transform and the memory for a second array in
+            the calculation for G1(-r, tau)
+            The dispersion is checked once here; if it is not inversion
+            symmetric, a warning is logged and the option is turned off.
+        :type use_inversion_symmetry: bool
         """
-
-        self.mesh = mesh
-        self.dispersion = dispersion
+        # Core objects
+        self.mesh: Mesh2D = mesh
+        self.dispersion: np.ndarray = dispersion
 
         # Member to hold the results
         self.g1: np.ndarray
@@ -119,6 +128,39 @@ class Tpsc:
         # Bounds
         self.__dispersion_min__ = np.amin(self.dispersion)
         self.__dispersion_max__ = np.amax(self.dispersion)
+
+        # Private flags
+        self.__use_inversion_symmetry__: bool = use_inversion_symmetry
+        if use_inversion_symmetry and not self.__is_inversion_symmetric__(self.dispersion):
+            logger.warning("The dispersion is not invariant under k -> -k; "
+                           "use_inversion_symmetry is turned off.")
+            self.__use_inversion_symmetry__ = False
+
+
+    @staticmethod
+    def __is_inversion_symmetric__(dispersion: np.ndarray) -> bool:
+        """
+        Check whether a dispersion is invariant under k -> -k on the k-grid.
+
+        On a periodic grid, index i maps to (-i) mod N, which is the reversed
+        array rolled by one.
+
+        .. note::
+
+            This function may have to be moved in the future, for example to
+            :mod:`tpysc.dispersions` or :mod:`tpysc.gf`, since it depends only
+            on the dispersion and not on the TPSC calculation itself.
+
+        :param dispersion: Dispersion values on the k-grid, with the two
+            momentum axes first.
+        :type dispersion: numpy.ndarray
+        :return: True if eps(k) equals eps(-k) within numerical tolerance.
+        :rtype: bool
+
+        :meta private:
+        """
+        eps_mk = np.roll(dispersion[::-1, ::-1], 1, axis=(0, 1))
+        return np.allclose(dispersion, eps_mk)
 
 
     def calc_first_level_approx(self, n: float, U: float) -> None:
@@ -160,32 +202,46 @@ class Tpsc:
         root-finding on the non-interacting density, then computes G1(k, iwn) and
         its Fourier transforms to direct space, G1(r, tau) and G1(-r, tau).
 
+        The non-interacting density is computed directly from the Fermi-Dirac
+        distribution, :math:`n = \\frac{2}{N} \\sum_\\mathbf{k} f(\\varepsilon_\\mathbf{k} - \\mu)`.
+
         :param n: Electron filling (density per site).
         :type n: float
         """
-
-        # Compute mu^(1)
-        self.mu1 = brentq(lambda m: calcNfromG(self.mesh, self.dispersion[None, :, :] - m) - n, 
+        self.mu1 = brentq(lambda m: 2. * expit(-(self.dispersion - m) / self.mesh.T).mean() - n,
             self.__dispersion_min__,
             self.__dispersion_max__,
             disp=True)
         self.g1 = calcGiwnk(self.mesh, self.dispersion - self.mu1)
 
         # Compute Fourier transforms
-        self.g1_tau_r, self.g1_tau_mr = transform_g_to_direct_space(self.mesh, self.g1)
+        g = self.mesh.wn_to_tau('F', self.g1)
+        self.g1_tau_r = self.mesh.k_to_r(g)
+        if self.__use_inversion_symmetry__:
+            self.g1_tau_r = np.ascontiguousarray(self.g1_tau_r.real)
+            self.g1_tau_mr = self.g1_tau_r
+        else:
+            self.g1_tau_mr = self.mesh.k_to_mr(g)
 
 
     def calc_chi1(self) -> None:
         """
         Function to calculate chi1(q,iqn).
         This also calculates the trace of chi1(q,iqn) as a consistency check.
+
+        With inversion symmetry, chi1(q, tau) and chi1(q, iqn) are real, so
+        we only keep their real parts and store chi1 as a real array.
         """
         # Calculate chi1(tau,r)
         self.chi1 = 2. * self.g1_tau_r * self.g1_tau_mr[::-1, :]
 
         # Fourier transform to (q,iqn)
-        self.chi1 = self.mesh.r_to_k(self.chi1)
-        self.chi1 = self.mesh.tau_to_wn('B', self.chi1)
+        self.chi1 = self.mesh.r_to_k(self.chi1) # (r -> k)
+        if self.__use_inversion_symmetry__:
+            self.chi1 = np.ascontiguousarray(self.chi1.real)
+        self.chi1 = self.mesh.tau_to_wn('B', self.chi1) # (tau -> iqn)
+        if self.__use_inversion_symmetry__:
+            self.chi1 = np.ascontiguousarray(self.chi1.real)
 
 
     def calc_usp(self, n: float, U: float) -> float:
@@ -407,6 +463,10 @@ class Tpsc:
             The Hartree term :math:`U n / 2` is not included here, as it is
             absorbed in the second-level chemical potential :math:`\\mu^{(2)}`.
 
+        With inversion symmetry, V(r, tau) and Sigma(k, tau) are real, so
+        we only keep their real parts. Sigma(k, iwn) is complex and is stored
+        as a complex array.
+
         :param n: Electron filling (density per site).
         :type n: float
         :param U: On-site Hubbard interaction strength.
@@ -414,21 +474,24 @@ class Tpsc:
         """
         logger.info("Computing self-energy...")
         # Get V(iqn,q)
-        V = U / 8. * (3.*self.Usp*(self.chisp)+self.Uch*(self.chich))
+        V = (U / 8.) * (3. * self.Usp * (self.chisp) + self.Uch * (self.chich))
 
         # Get V(tau,r)
-        Vm = self.mesh.k_to_mr(V)
-        Vm = self.mesh.wn_to_tau('B', Vm)
+        Vm = self.mesh.k_to_mr(V) # (q -> -r)
+        Vm = self.mesh.wn_to_tau('B', Vm) # (iqn -> tau)
+        if self.__use_inversion_symmetry__:
+            Vm = np.ascontiguousarray(Vm.real)
 
         # Calculate the self-energy in (r,tau) space, assuming eps(k) = eps(-k)
         self.self_energy = Vm * self.g1_tau_r
 
         # Fourier transform
-        self.self_energy = self.mesh.r_to_k(self.self_energy)
-        self.self_energy = self.mesh.tau_to_wn('F', self.self_energy)
+        self.self_energy = self.mesh.r_to_k(self.self_energy) # (r -> k)
+        if self.__use_inversion_symmetry__:
+            self.self_energy = np.ascontiguousarray(self.self_energy.real)
+        self.self_energy = self.mesh.tau_to_wn('F', self.self_energy) # (tau -> iwn)
 
         # Calculate G2
-
         self.mu2 = brentq(lambda m: calcNfromG(self.mesh, self.dispersion[None, :, :] - m + self.self_energy) - n,
             self.__dispersion_min__, 
             self.__dispersion_max__, 

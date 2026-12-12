@@ -85,7 +85,7 @@ class Mesh2D:
         self.iw0_b = np.where(self.IR_basis_set.wn_b == 0)[0][0]
 
         ### Generate a frequency-momentum grid for iw_n.
-        self.iwn_f = 1j * self.IR_basis_set.wn_f * np.pi * self.T # TODO This is redundant
+        # self.iwn_f = 1j * self.IR_basis_set.wn_f * np.pi * self.T # TODO This is redundant
 
 
     def smpl_obj(self, statistics: str) -> tuple[sparse_ir.TauSampling, sparse_ir.MatsubaraSampling]:
