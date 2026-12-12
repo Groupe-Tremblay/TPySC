@@ -20,20 +20,20 @@ class TpscPlus:
         results that TPSC+ builds on.
     :vartype tpsc_obj: Tpsc
     :ivar g2: Green's function at the second level of approximation, G2(k, iwn).
-        ``None`` until :meth:`solve` has been called.
-    :vartype g2: numpy.ndarray or None
-    :ivar self_energy: TPSC+ self-energy, Sigma(k, iwn). ``None`` until
+        Not set until :meth:`solve` has been called.
+    :vartype g2: numpy.ndarray
+    :ivar self_energy: TPSC+ self-energy, Sigma(k, iwn). Not set until
         :meth:`solve` has been called.
-    :vartype self_energy: numpy.ndarray or None
-    :ivar mu2: Chemical potential at the second level of approximation. ``None``
+    :vartype self_energy: numpy.ndarray
+    :ivar mu2: Chemical potential at the second level of approximation. Not set
         until :meth:`solve` has been called.
-    :vartype mu2: float or None
+    :vartype mu2: float
     :ivar main_results: Dictionary summarizing the results of the TPSC+
         calculation, populated by :meth:`solve`.
     :vartype main_results: dict
     :ivar trace_chi2: Trace of chi2(q, iqn), computed as a consistency check.
-        ``None`` until :meth:`solve` has been called.
-    :vartype trace_chi2: complex or None
+        Not set until :meth:`solve` has been called.
+    :vartype trace_chi2: complex
     :ivar converged: Whether the self-consistent loop converged within
         ``iter_max`` iterations.
     :vartype converged: bool
@@ -61,17 +61,20 @@ class TpscPlus:
         """
         self.tpsc_obj = Tpsc(mesh, dispersion,)
 
-        self.g2 = None
-        self.self_energy = None
-        self.mu2 = None
+        self.g2: np.ndarray
+        self.self_energy: np.ndarray
+        self.mu2: float
 
         self.main_results  = {}
 
-        self.trace_chi2 = None
+        self.trace_chi2: complex
         self.converged = False
 
-        self.usp_crit = -1
-        self.delta = -1
+        # Real starting values: the convergence check in solve reads them
+        self.usp_crit: float = -1
+        self.delta: float = -1
+        self.previous_usp_crit: float
+        self.previous_delta: float
 
 
     def solve(self,
@@ -79,7 +82,7 @@ class TpscPlus:
             U: float,
             alpha: float = 0.5, # TODO Déterminer la valeur de ça
             iter_max: int = 1_000,
-            self_energy: np.ndarray = None,
+            self_energy: "np.ndarray | None" = None,
             ) -> dict:
         """
         Run the TPSC+ method: a TPSC calculation followed by a self-consistent loop
@@ -370,17 +373,17 @@ class TpscPlus:
 
 
     @property
-    def g1(self) -> "np.ndarray | None":
+    def g1(self) -> np.ndarray:
         """
         First-level Green's function G1(k, iwn), forwarded from :attr:`tpsc_obj`.
 
-        :rtype: numpy.ndarray or None
+        :rtype: numpy.ndarray
         """
         return self.tpsc_obj.g1
 
 
     @property
-    def chi2(self) -> "np.ndarray | None":
+    def chi2(self) -> np.ndarray:
         """
         Irreducible particle-hole response function chi2(q, iqn) at the second
         level of TPSC+, computed by :meth:`calc_chi2`.
@@ -390,7 +393,7 @@ class TpscPlus:
         instead of keeping a separate attribute; this getter and the corresponding
         setter simply read and write ``tpsc_obj.chi1``.
 
-        :rtype: numpy.ndarray or None
+        :rtype: numpy.ndarray
         """
         return self.tpsc_obj.chi1
 
@@ -410,12 +413,12 @@ class TpscPlus:
 
 
     @property
-    def mu1(self) -> "float | None":
+    def mu1(self) -> float:
         """
         Chemical potential at the first level of approximation, forwarded from
         :attr:`tpsc_obj`.
 
-        :rtype: float or None
+        :rtype: float
         """
         return self.tpsc_obj.mu1
 
@@ -505,13 +508,17 @@ class TpscPlus:
 
     def calc_chisp(self, usp: float) -> np.ndarray:
         """
-        Compute chisp(q) = chi2(q) / (1 - Usp/2 * chi2(q)).
+        Compute the spin susceptibility
+
+        .. math::
+
+            \\chi_\\mathrm{sp}(q) = \\frac{\\chi^{(2)}(q)}{1 - \\frac{U_\\mathrm{sp}}{2} \\chi^{(2)}(q)}.
 
         Delegates to :meth:`Tpsc.calc_chisp` on the wrapped :attr:`tpsc_obj`.
 
         :param usp: The irreducible spin vertex.
         :type usp: float
-        :return: The spin susceptibility chisp(q, iqn).
+        :return: The spin susceptibility :math:`\\chi_\\mathrm{sp}(\\mathbf{q}, iq_n)`.
         :rtype: numpy.ndarray
         """
         return self.tpsc_obj.calc_chisp(usp)
