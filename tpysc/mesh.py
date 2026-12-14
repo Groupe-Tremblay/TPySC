@@ -272,7 +272,7 @@ class Mesh2D:
 
         .. math::
 
-            \\mathrm{tr}\{O\} = \\frac{T}{N}\\sum_{\\mathbf{k}}\\sum_{i\\omega_n}
+            \\mathrm{tr}\\{O\\} = \\frac{T}{N}\\sum_{\\mathbf{k}}\\sum_{i\\omega_n}
                 O(\\mathbf{k}, i\\omega_n)\\, e^{i\\omega_n 0^\\pm}
 
         :param statistic: Statistic type, 'f' for fermionic or 'b' for
