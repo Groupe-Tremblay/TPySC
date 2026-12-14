@@ -3,6 +3,7 @@ import logging
 import numpy as np
 from scipy.interpolate import BarycentricInterpolator
 
+from .._log import warn_once
 from ..mesh import Mesh2D
 
 logger = logging.getLogger(__name__)
@@ -113,7 +114,7 @@ def extrapolate_fermionic_zero_freq(mesh: Mesh2D, obj_wn: np.ndarray, n_freqs: i
 		The offset eta avoids the numerical issues of evaluating exactly
 		at zero frequency.
 	"""
-	logger.warning("extrapolate_fermionic_zero_freq is deprecated and can be numerically unstable.")
+	warn_once(logger, "extrapolate_fermionic_zero_freq is deprecated and can be numerically unstable.")
 
 	# We evaluate the first few frequencies
 	indices = np.arange(n_freqs, dtype='int')
