@@ -1,6 +1,7 @@
+import logging
+
 import numpy as np
 import pytest
-
 from tpysc.dispersions import calcDispersion2DSquare
 from tpysc.mesh import Mesh2D
 from tpysc.tpsc import Tpsc
@@ -55,3 +56,34 @@ def test_chi1_trace_sum_rule(mesh_nk1_8: Mesh2D, solved_chi1: np.ndarray) -> Non
     n = 1.
 
     assert mesh_nk1_8.trace('B', solved_chi1) == pytest.approx(n - n**2 / 2, abs=1e-10)
+
+
+@pytest.mark.parametrize("n", [0.9, 1.0, 1.1])
+def test_inversion_symmetry_matches_full_transform(mesh_nk1_8: Mesh2D, n: float) -> None:
+    """
+    Solving with and without the inversion-symmetry shortcut gives the same
+    results for an inversion-symmetric dispersion, away from and at half filling.
+    """
+    dispersion = calcDispersion2DSquare(mesh_nk1_8, t=1., tp=0.3, tpp=0.1)
+    with_sym = Tpsc(mesh_nk1_8, dispersion, use_inversion_symmetry=True)
+    without_sym = Tpsc(mesh_nk1_8, dispersion, use_inversion_symmetry=False)
+    res_with = with_sym.solve(n=n, U=2.)
+    res_without = without_sym.solve(n=n, U=2.)
+
+    assert with_sym.__use_inversion_symmetry__
+    for key in res_with:
+        assert res_with[key] == pytest.approx(res_without[key], abs=1e-12), key
+    assert np.allclose(with_sym.self_energy, without_sym.self_energy, atol=1e-12)
+
+
+def test_inversion_symmetry_disabled_for_asymmetric_dispersion(
+        mesh_nk1_8: Mesh2D, caplog: pytest.LogCaptureFixture) -> None:
+    """
+    A dispersion that breaks k -> -k turns the shortcut off with a warning.
+    """
+    dispersion = calcDispersion2DSquare(mesh_nk1_8, t=1.) + 0.1 * np.sin(2 * np.pi * mesh_nk1_8.k1)
+    with caplog.at_level(logging.WARNING, logger="tpysc.tpsc"):
+        obj = Tpsc(mesh_nk1_8, dispersion)
+
+    assert not obj.__use_inversion_symmetry__
+    assert "not invariant under k -> -k" in caplog.text

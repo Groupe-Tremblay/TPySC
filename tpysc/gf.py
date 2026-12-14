@@ -1,7 +1,6 @@
-from scipy.optimize import brentq
+import numpy as np
 
 from tpysc.mesh import Mesh2D
-import numpy as np
 
 
 def calcGiwnk(mesh: Mesh2D, z) -> "np.ndarray | complex":
@@ -42,6 +41,12 @@ def calcNfromG(mesh: Mesh2D, z) -> "float | np.ndarray":
 def transform_g_to_direct_space(mesh: Mesh2D, greens_function) -> tuple:
     """
     Converts a Green's function G(k, iwn) into real space G(±r, tau).
+
+    .. note::
+
+        This function is temporary and will be removed. It is kept only for
+        :meth:`tpysc.tpscplus.TpscPlus.calc_chi2`, which will compute the
+        transforms itself, as :meth:`tpysc.tpsc.Tpsc.calc_g1` already does.
 
     :param mesh: The 2D mesh providing the frequency-to-time and momentum-to-real-
         space transforms.
