@@ -7,9 +7,13 @@ class Symmetry(ABC):
     """
     Abstract base class for the point-group symmetry of a 2D k-grid.
 
+    This class cannot be instantiated. Use a child class that implements the
+    abstract methods, such as :class:`C4v`.
+
     The k-grid has ``nk_x * nk_y`` points, with k = 2*pi*i/nk and Gamma at
     index 0 along each axis. A child class defines the irreducible wedge of
-    the grid and implements the validation of the mesh size.
+    the grid and implements the validation of the mesh size, ``reduce`` and
+    ``expand``.
 
     :ivar nk_x: Number of k-points along the first axis.
     :vartype nk_x: int
@@ -103,8 +107,16 @@ class C4v(Symmetry):
     """
     C4v symmetry (square lattice) of a 2D k-grid.
 
-    The irreducible wedge is 0 <= ky <= kx <= pi. The mesh must be square and
-    have an even number of points per axis.
+    The irreducible wedge is :math:`0 \\le k_y \\le k_x \\le \\pi`. The mesh must be
+    square and have an even number of points per axis. The wedge attributes
+    (``wedge_ix``, ``wedge_iy`` and ``multiplicity``) are described in
+    :class:`Symmetry`.
+
+    :param nk_x: Number of k-points along the first axis.
+    :type nk_x: int
+    :param nk_y: Number of k-points along the second axis.
+    :type nk_y: int
+    :raises ValueError: If ``nk_x != nk_y`` or if ``nk_x`` is odd.
     """
     def _validate(self) -> None:
         """

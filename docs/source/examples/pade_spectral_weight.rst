@@ -11,7 +11,7 @@ continued from Matsubara to real frequency with a Padé approximant. Download th
 :download:`examples/pade_spectral_weight.py <../../../examples/pade_spectral_weight.py>`.
 
 Start by importing the modules. Besides ``tpysc``, the example uses the Padé
-routine :func:`tpysc.utils.ac.pade` and the ``C4v`` symmetry of the square
+routine :func:`tpysc.utils.ac.pade` and the :class:`~tpysc.utils.symmetry.C4v` symmetry of the square
 lattice:
 
 .. literalinclude:: ../../../examples/pade_spectral_weight.py
@@ -64,9 +64,9 @@ consecutive fermionic frequencies with
 
 The self-energy has the symmetry of the square lattice, so the continuation
 only needs the points of the irreducible wedge of the Brillouin zone, a
-triangle holding about an eighth of the k-grid. ``C4v.reduce`` keeps those
+triangle holding about an eighth of the k-grid. :meth:`C4v.reduce <tpysc.utils.symmetry.C4v.reduce>` keeps those
 points, :func:`tpysc.utils.ac.pade` is called once per wedge point, and
-``C4v.expand`` rebuilds the full k-grid. The mesh must be square with an even
+:meth:`C4v.expand <tpysc.utils.symmetry.C4v.expand>` rebuilds the full k-grid. The mesh must be square with an even
 number of k-points per direction:
 
 .. literalinclude:: ../../../examples/pade_spectral_weight.py

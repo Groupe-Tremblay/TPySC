@@ -8,9 +8,9 @@ Modules
 * :doc:`tpsc`: TPSC calculations are handled by the ``Tpsc`` class.
 * :doc:`gf`: Fermionic Green's function utilities: building Matsubara Green's
   functions, extracting the density, and transforming to real space.
-* :doc:`analytic_continuation`: Padé analytic continuation of Matsubara-frequency
-  data to the real-frequency axis, and extrapolation of fermionic Matsubara
-  functions to zero frequency.
+* :doc:`utils`: Utilities of the ``tpysc.utils`` package: Padé analytic
+  continuation of Matsubara-frequency data and the point-group symmetry of the
+  k-grid.
 
 .. toctree::
    :hidden:
@@ -20,4 +20,4 @@ Modules
    dispersions
    tpsc
    gf
-   analytic_continuation
+   utils
