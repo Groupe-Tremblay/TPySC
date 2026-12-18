@@ -3,8 +3,8 @@ A simple Padé continuation
 
 .. warning::
 
-    This example plots its result with ``matplotlib``, which is not installed
-    with ``tpysc``. Install it before running the script.
+    This example requires ``matplotlib``, which ``tpysc`` does not install.
+    Please install it before running the script.
 
 This example tests the Padé routine :func:`tpysc.utils.ac.pade` on reference
 data. Two functions known on the Matsubara axis are continued to real
