@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The spectral weight from a Padé continuation &#8212; TPySC  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/pade_spectral_weight';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Modules" href="../user_guide/modules.html" />
+    <link rel="prev" title="A simple Padé continuation" href="simple_pade_continuation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">TPySC  documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Groupe-Tremblay/TPySC" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="simple_calculation.html">A simple calculation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="saving_and_loading_data.html">Saving and loading data</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="analytic_continuation.html">Analytic continuation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="simple_pade_continuation.html">A simple Padé continuation</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">The spectral weight from a Padé continuation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/modules.html">Modules</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mesh.html">Mesh2D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/dispersions.html">Dispersions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/tpsc.html">TPSC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/gf.html">Green’s functions</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../user_guide/utils.html">Utilities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/analytic_continuation.html">Analytic continuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/symmetry.html">Symmetry</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Theory guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory_guide/methods.html">Methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory_guide/tpsc.html">TPSC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory_guide/tpscplus.html">TPSC+</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../about/authors.html">Authors &amp; contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citation.html">Citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/disclaimer.html">Disclaimer</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/examples/pade_spectral_weight.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>The spectral weight from a Padé continuation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="the-spectral-weight-from-a-pade-continuation">
+<h1>The spectral weight from a Padé continuation<a class="headerlink" href="#the-spectral-weight-from-a-pade-continuation" title="Link to this heading">#</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This example requires <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, which <code class="docutils literal notranslate"><span class="pre">tpysc</span></code> does not install.
+Please install it before running the script.</p>
+</div>
+<p>This example computes the spectral function at zero frequency from a TPSC calculation. The self-energy is
+continued from Matsubara to real frequency with a Padé approximant. Download the full script:
+<a class="reference download internal" download="" href="../_downloads/97aa1e0557993b351dca063edb884243/pade_spectral_weight.py"><code class="xref download docutils literal notranslate"><span class="pre">examples/pade_spectral_weight.py</span></code></a>.</p>
+<p>Start by importing the modules. Besides <code class="docutils literal notranslate"><span class="pre">tpysc</span></code>, the example uses the Padé
+routine <a class="reference internal" href="../user_guide/analytic_continuation.html#tpysc.utils.ac.pade" title="tpysc.utils.ac.pade"><code class="xref py py-func docutils literal notranslate"><span class="pre">tpysc.utils.ac.pade()</span></code></a> and the <a class="reference internal" href="../user_guide/symmetry.html#tpysc.utils.symmetry.C4v" title="tpysc.utils.symmetry.C4v"><code class="xref py py-class docutils literal notranslate"><span class="pre">C4v</span></code></a> symmetry of the square
+lattice:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tpysc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tpysc.utils.ac</span><span class="w"> </span><span class="kn">import</span> <span class="n">pade</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tpysc.utils.symmetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">C4v</span>
+</pre></div>
+</div>
+<p>We do a smiliar calculation as we did in
+<a class="reference internal" href="simple_calculation.html"><span class="doc">A simple calculation</span></a>. Here the filling is below one electron per site and the
+second-neighbour hopping is nonzero, so the Fermi surface is not nested:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pack the TPSC input parameters into dictionaries (hole-doped square lattice)</span>
+<span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"mesh"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"T"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>          <span class="c1"># Temperature (in units of t)</span>
+        <span class="s2">"nk1"</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span>         <span class="c1"># Number of k-points in one direction</span>
+        <span class="s2">"wmax"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>         <span class="c1"># For IR basis, cutoff</span>
+        <span class="s2">"IR_tol"</span><span class="p">:</span> <span class="mf">1e-12</span><span class="p">,</span>   <span class="c1"># For IR basis, tolerance</span>
+    <span class="p">},</span>
+    <span class="s2">"dispersion"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"t"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>            <span class="c1"># First neighbour hopping</span>
+        <span class="s2">"tp"</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">,</span>        <span class="c1"># Second neighbour hopping</span>
+        <span class="s2">"tpp"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>          <span class="c1"># Third neighbour hopping</span>
+    <span class="p">},</span>
+    <span class="s2">"tpsc"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"U"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>          <span class="c1"># On-site Hubbard interaction strength (in units of t)</span>
+        <span class="s2">"n"</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>         <span class="c1"># Electron filling (density per site)</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+<span class="c1"># Run TPSC</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">tp</span><span class="o">.</span><span class="n">Mesh2D</span><span class="p">(</span><span class="o">**</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"mesh"</span><span class="p">])</span>
+<span class="n">dispersion</span> <span class="o">=</span> <span class="n">tp</span><span class="o">.</span><span class="n">dispersions</span><span class="o">.</span><span class="n">calcDispersion2DSquare</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"dispersion"</span><span class="p">])</span>
+<span class="n">tpsc</span> <span class="o">=</span> <span class="n">tp</span><span class="o">.</span><span class="n">Tpsc</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">dispersion</span><span class="p">)</span>
+<span class="n">tpsc</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="o">**</span><span class="n">parameters</span><span class="p">[</span><span class="s2">"tpsc"</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At half filling with nearest-neighbour hopping only, the Fermi surface is
+perfectly nested. For the numbers of Matsubara frequencies we tried, the
+Padé continuation then gave negative spectral weight on the Fermi surface
+at zero frequency, which is unphysical. This is why the example is doped.</p>
+</div>
+<p>Choose the settings of the analytic continuation. <code class="docutils literal notranslate"><span class="pre">N_MATSUBARA</span></code> is the
+number of Matsubara frequencies given to the Padé, <code class="docutils literal notranslate"><span class="pre">ETA</span></code> is the broadening
+of the real frequency <span class="math notranslate nohighlight">\(\omega + i\eta\)</span>, and <code class="docutils literal notranslate"><span class="pre">OMEGA</span></code> lists the real
+frequencies at which the continuation is evaluated. The Fermi surface is at
+<span class="math notranslate nohighlight">\(\omega = 0\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Settings of the analytic continuation</span>
+<span class="n">N_MATSUBARA</span> <span class="o">=</span> <span class="mi">100</span>          <span class="c1"># Number of Matsubara frequencies given to the Padé</span>
+<span class="n">ETA</span> <span class="o">=</span> <span class="mf">0.005</span>                <span class="c1"># Broadening of the real frequency, omega + i*eta</span>
+<span class="n">OMEGA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">])</span>    <span class="c1"># Real frequencies, the Fermi surface is at omega = 0</span>
+</pre></div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>The number of Matsubara frequencies is not a convergence parameter. The
+Padé amplifies the numerical noise of its input, so the result changes
+with <code class="docutils literal notranslate"><span class="pre">N_MATSUBARA</span></code> and does not converge as it grows. A larger value is
+not more accurate, and it can return unphysical results such as negative
+spectral weight. Compare several values of <code class="docutils literal notranslate"><span class="pre">N_MATSUBARA</span></code> before trusting
+a result.</p>
+</div>
+<p>We do the continuation on the self-energy rather than on the Green’s
+function because it is more stable. Evaluate the self-energy on the first <code class="docutils literal notranslate"><span class="pre">N_MATSUBARA</span></code>
+consecutive fermionic frequencies with
+<a class="reference internal" href="../user_guide/mesh.html#tpysc.Mesh2D.get_specific_wn" title="tpysc.Mesh2D.get_specific_wn"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tpysc.Mesh2D.get_specific_wn()</span></code></a>. The result has shape
+<code class="docutils literal notranslate"><span class="pre">(N_MATSUBARA,</span> <span class="pre">nk1,</span> <span class="pre">nk2)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate the self-energy on the first N_MATSUBARA Matsubara frequencies</span>
+<span class="n">omega_n</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_MATSUBARA</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">mesh</span><span class="o">.</span><span class="n">T</span>
+<span class="n">sigma_iwn</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_specific_wn</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">tpsc</span><span class="o">.</span><span class="n">self_energy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_MATSUBARA</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The self-energy has the symmetry of the square lattice, so the continuation
+only needs the points of the irreducible wedge of the Brillouin zone, a
+triangle holding about an eighth of the k-grid. <a class="reference internal" href="../user_guide/symmetry.html#tpysc.utils.symmetry.C4v.reduce" title="tpysc.utils.symmetry.C4v.reduce"><code class="xref py py-meth docutils literal notranslate"><span class="pre">C4v.reduce</span></code></a> keeps those
+points, <a class="reference internal" href="../user_guide/analytic_continuation.html#tpysc.utils.ac.pade" title="tpysc.utils.ac.pade"><code class="xref py py-func docutils literal notranslate"><span class="pre">tpysc.utils.ac.pade()</span></code></a> is called once per wedge point, and
+<a class="reference internal" href="../user_guide/symmetry.html#tpysc.utils.symmetry.C4v.expand" title="tpysc.utils.symmetry.C4v.expand"><code class="xref py py-meth docutils literal notranslate"><span class="pre">C4v.expand</span></code></a> rebuilds the full k-grid. The mesh must be square with an even
+number of k-points per direction:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Continue the irreducible wedge of the Brillouin zone, then expand to the full grid</span>
+<span class="n">symmetry</span> <span class="o">=</span> <span class="n">C4v</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">nk1</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">nk2</span><span class="p">)</span>
+<span class="n">sigma_wedge_iwn</span> <span class="o">=</span> <span class="n">symmetry</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">sigma_iwn</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Padé on </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">symmetry</span><span class="o">.</span><span class="n">wedge_ix</span><span class="p">)</span><span class="si">}</span><span class="s2"> k-points instead of </span><span class="si">{</span><span class="n">mesh</span><span class="o">.</span><span class="n">nk</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">sigma_wedge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">pade</span><span class="p">(</span><span class="n">omega_n</span><span class="p">,</span> <span class="n">sigma_k</span><span class="p">,</span> <span class="n">OMEGA</span><span class="p">,</span> <span class="n">ETA</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">sigma_k</span> <span class="ow">in</span> <span class="n">sigma_wedge_iwn</span><span class="o">.</span><span class="n">T</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">sigma</span> <span class="o">=</span> <span class="n">symmetry</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">sigma_wedge</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With the real-frequency self-energy, rebuild the Green’s function
+<span class="math notranslate nohighlight">\(G(k, \omega) = 1 / (\omega + i\eta - \epsilon_k + \mu - \Sigma(k, \omega))\)</span>
+and compute the spectral function <span class="math notranslate nohighlight">\(A(k, \omega) = -2\,\mathrm{Im}\,G(k, \omega)\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Rebuild the Green's function and compute the spectral function.</span>
+<span class="n">green</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">OMEGA</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">ETA</span> <span class="o">-</span> <span class="n">dispersion</span> <span class="o">+</span> <span class="n">tpsc</span><span class="o">.</span><span class="n">mu2</span> <span class="o">-</span> <span class="n">sigma</span><span class="p">)</span>
+<span class="n">spectral_function</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">green</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Finally, plot the spectral function over the full Brillouin zone:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot the spectral function, the Fermi surface is the bright line</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">spectral_function</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$k_x$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$k_y$"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$A(k, 0) = -2 \mathrm</span><span class="si">{Im}</span><span class="s2"> G(k, 0)$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/pade_spectral_weight.png"><img alt="Spectral function at zero frequency over the Brillouin zone, with the Fermi surface as a bright closed line." src="../_images/pade_spectral_weight.png" style="width: 70%;" />
+</a>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="simple_pade_continuation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">A simple Padé continuation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../user_guide/modules.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modules</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Jérôme Leblanc, Chloé-Aminata Gauvin-Ndiaye, Nicolas Martin, Camille Lahaie, Yury M. Vilk, André-Marie Tremblay
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Jérôme Leblanc, Chloé-Aminata Gauvin-Ndiaye, Nicolas Martin, Camille Lahaie, Yury M. Vilk, André-Marie Tremblay.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
