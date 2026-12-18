@@ -42,8 +42,6 @@ class Mesh2D:
     :ivar iw0_b: Index of the lowest (zero) bosonic Matsubara frequency
         in the IR basis.
     :vartype iw0_b: int
-    :ivar iwn_f: Fermionic Matsubara frequencies i*wn.
-    :vartype iwn_f: np.ndarray
     """
     def __init__(self,
                  nk1: int,
@@ -82,9 +80,6 @@ class Mesh2D:
         # Lowest Matsubara frequency index
         self.iw0_f = np.where(self.IR_basis_set.wn_f == 1)[0][0]
         self.iw0_b = np.where(self.IR_basis_set.wn_b == 0)[0][0]
-
-        ### Generate a frequency-momentum grid for iw_n.
-        # self.iwn_f = 1j * self.IR_basis_set.wn_f * np.pi * self.T # TODO This is redundant
 
 
     def smpl_obj(self, statistics: str) -> tuple[sparse_ir.TauSampling, sparse_ir.MatsubaraSampling]:
