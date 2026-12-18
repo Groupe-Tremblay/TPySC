@@ -19,7 +19,7 @@ author = 'Jérôme Leblanc, Chloé-Aminata Gauvin-Ndiaye, Nicolas Martin, Camill
 
 extensions = ['sphinx.ext.autodoc', 'sphinx.ext.todo']
 
-autodoc_mock_imports = ["scipy", "numpy", "sparse_ir", "h5py"]
+autodoc_mock_imports = ["scipy", "numpy", "sparse_ir"]
 
 templates_path = ['_templates']
 exclude_patterns = []

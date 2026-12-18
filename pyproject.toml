@@ -25,7 +25,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "h5py",
     "numpy",
     "scipy",
     "sparse_ir[xprec]",
