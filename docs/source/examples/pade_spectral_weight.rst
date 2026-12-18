@@ -3,8 +3,8 @@ The spectral weight from a Padé continuation
 
 .. warning::
 
-    This example plots its result with ``matplotlib``, which is not installed
-    with ``tpysc``. Install it before running the script.
+    This example requires ``matplotlib``, which ``tpysc`` does not install.
+    Please install it before running the script.
 
 This example computes the spectral function at zero frequency from a TPSC calculation. The self-energy is
 continued from Matsubara to real frequency with a Padé approximant. Download the full script:

@@ -1,6 +1,5 @@
 import logging
 
-import h5py
 import numpy as np
 import sparse_ir
 
@@ -43,8 +42,6 @@ class Mesh2D:
     :ivar iw0_b: Index of the lowest (zero) bosonic Matsubara frequency
         in the IR basis.
     :vartype iw0_b: int
-    :ivar iwn_f: Fermionic Matsubara frequencies i*wn.
-    :vartype iwn_f: np.ndarray
     """
     def __init__(self,
                  nk1: int,
@@ -83,9 +80,6 @@ class Mesh2D:
         # Lowest Matsubara frequency index
         self.iw0_f = np.where(self.IR_basis_set.wn_f == 1)[0][0]
         self.iw0_b = np.where(self.IR_basis_set.wn_b == 0)[0][0]
-
-        ### Generate a frequency-momentum grid for iw_n.
-        # self.iwn_f = 1j * self.IR_basis_set.wn_f * np.pi * self.T # TODO This is redundant
 
 
     def smpl_obj(self, statistics: str) -> tuple[sparse_ir.TauSampling, sparse_ir.MatsubaraSampling]:
@@ -329,90 +323,3 @@ class Mesh2D:
         # We find the index for the k-point which has the minimum distance
         # squared from (kx, ky)
         return int(dist2_arr.argmin())
-
-
-    def save_k_grid_function(self, target_file: str, data_label: str, obj: np.ndarray, io_mode: str='a') -> None:
-        """
-        Save a k-space grid array to an HDF5 file.
-
-        For complex-valued arrays, the real and imaginary parts are stored
-        separately in named datasets within a group for easier visualization.
-        Real-valued arrays are stored directly as a single dataset.
-
-        :param target_file: Path to the HDF5 file.
-        :type target_file: str
-        :param data_label: Key or group name for the dataset(s) in the HDF5 file.
-        :type data_label: str
-        :param obj: The k-space grid array to save. Should be a 2D array.
-        :type obj: np.ndarray
-        :param io_mode: Mode in which to open the HDF5 file ('a' to
-            append, 'w' to overwrite). Defaults to 'a'.
-        :type io_mode: str
-
-        .. note::
-            This function currently saves only the subset obj[:(self.nk1//2), :(self.nk1//2)].
-            This behavior is flagged for optimization.
-
-        .. todo::
-            Verify that the input is truly a grid structure before saving.
-            Optimize the slicing operation for large arrays.
-        """
-        # TODO Check that is is really a grid
-        save_obj = obj[:(self.nk1//2),:(self.nk1//2)] # TODO This can be optimized
-
-        self.__save_hdf__(target_file, data_label, save_obj, io_mode)
-
-
-    def save_wn_function(self, target_file: str, data_label: str, obj: np.ndarray, io_mode: str) -> None:
-        """
-        Save a Matsubara-frequency or imaginary-time grid array to an HDF5
-        file.
-
-        :param target_file: Path to the HDF5 file.
-        :type target_file: str
-        :param data_label: Key or group name for the dataset(s) in the HDF5
-            file.
-        :type data_label: str
-        :param obj: The grid array to save.
-        :type obj: np.ndarray
-        :param io_mode: Mode in which to open the HDF5 file ('a' to
-            append, 'w' to overwrite).
-        :type io_mode: str
-        """
-        self.__save_hdf__(target_file, data_label, obj, io_mode)
-
-
-    def __save_hdf__(self, target_file: str, data_label: str, obj: np.ndarray, io_mode: str) -> None:
-        """
-        Write an array to an HDF5 file under a given label, splitting
-        complex-valued arrays into real and imaginary parts.
-
-        If data_label already exists in the file and io_mode is 'a', the
-        existing dataset or group is deleted before writing. A complex-valued
-        array is stored as a group holding ``real`` and ``imag`` datasets; a
-        real-valued array is stored directly as a single dataset.
-
-        :param target_file: Path to the HDF5 file where data will be saved.
-        :type target_file: str
-        :param data_label: Key or group name for the dataset(s) in the HDF5
-            file.
-        :type data_label: str
-        :param obj: The array to save.
-        :type obj: np.ndarray
-        :param io_mode: Mode in which to open the HDF5 file ('a' to
-            append, 'w' to overwrite).
-        :type io_mode: str
-
-        :meta private:
-        """
-        with h5py.File(target_file, io_mode) as f:
-            # Delete the data if it is already inside the file
-            if (data_label in f) and io_mode == 'a':
-                del f[data_label]
-
-            if np.iscomplexobj(obj): # Seperate real and complex part for ease of vizualisation.
-                grp = f.create_group(data_label)
-                grp.create_dataset("real", data=obj.real)
-                grp.create_dataset("imag", data=obj.imag)
-            else:
-                f.create_dataset(data_label, data=obj)
